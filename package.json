@@ -1,0 +1,34 @@
+
+{
+  "name": "cafe-inventario",
+  "version": "1.0.0",
+  "description": "Sistema de inventario de café con gestión de productos y ventas",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js"
+  },
+  "engines": {
+    "node": ">=18.x",
+    "npm": ">=9.x"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "mysql2": "^3.6.5"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.10"
+  },
+  "keywords": [
+    "inventario",
+    "cafe",
+    "ventas",
+    "express",
+    "mysql"
+  ],
+  "author": "",
+  "license": "MIT"
+}

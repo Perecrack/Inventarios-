@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Inventario de Café</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header>
+    <h1>☕ Inventario de Café</h1>
+    <nav>
+      <button data-tab="productos" class="active">Productos</button>
+      <button data-tab="ventas">Ventas</button>
+      <button data-tab="dashboard">Dashboard</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- TAB PRODUCTOS -->
+    <section id="productos" class="tab active">
+      <h2>Gestión de Productos</h2>
+      <form id="form-producto">
+        <div class="row">
+          <input type="text" id="p-nombre" placeholder="Nombre del café" required />
+          <input type="text" id="p-desc" placeholder="Descripción (opcional)" />
+        </div>
+        <div class="row">
+          <input type="number" id="p-precio-compra" placeholder="Precio compra" step="0.01" required />
+          <input type="number" id="p-precio-venta" placeholder="Precio venta" step="0.01" required />
+          <input type="number" id="p-stock" placeholder="Stock inicial (kg)" step="0.01" value="0" />
+        </div>
+        <button type="submit">➕ Crear Producto</button>
+      </form>
+
+      <h3>Listado de Productos</h3>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nombre</th>
+              <th>Descripción</th>
+              <th>Precio Compra</th>
+              <th>Precio Venta</th>
+              <th>Stock (kg)</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="tabla-productos">
+            <tr><td colspan="7" style="text-align:center;color:#9ca3af;">Cargando...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB VENTAS -->
+    <section id="ventas" class="tab">
+      <h2>Registrar Venta</h2>
+      <form id="form-venta">
+        <div class="row">
+          <select id="v-producto" required>
+            <option value="" disabled selected>Selecciona un producto</option>
+          </select>
+          <input type="number" id="v-cantidad" placeholder="Cantidad (kg)" step="0.01" required />
+        </div>
+        <button type="submit">💰 Registrar Venta</button>
+      </form>
+
+      <h3>Historial de Ventas</h3>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Producto</th>
+              <th>Cantidad (kg)</th>
+              <th>Precio Unit.</th>
+              <th>Total Venta</th>
+              <th>Ganancia</th>
+              <th>Fecha</th>
+            </tr>
+          </thead>
+          <tbody id="tabla-ventas">
+            <tr><td colspan="7" style="text-align:center;color:#9ca3af;">Cargando...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB DASHBOARD -->
+    <section id="dashboard" class="tab">
+      <h2>Dashboard</h2>
+      
+      <div class="cards">
+        <div class="card">
+          <h3>💵 Ganancia Total</h3>
+          <p class="big-number" id="d-ganancia">$0.00</p>
+        </div>
+        <div class="card">
+          <h3>📊 Ventas Totales</h3>
+          <p class="big-number" id="d-ventas">$0.00</p>
+        </div>
+        <div class="card">
+          <h3>🛒 Número de Ventas</h3>
+          <p class="big-number" id="d-cantidad">0</p>
+        </div>
+      </div>
+
+      <div class="dashboard-grid">
+        <div class="card">
+          <h3>🏆 Productos Más Vendidos</h3>
+          <ul id="d-mas-vendidos">
+            <li style="color:#9ca3af;">Sin datos</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>⚠️ Stock Bajo (&lt; 10 kg)</h3>
+          <ul id="d-stock-bajo">
+            <li style="color:#9ca3af;">Sin datos</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <small>API: <a href="/api" target="_blank">/api</a> | Health: <a href="/health" target="_blank">/health</a></small>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>
